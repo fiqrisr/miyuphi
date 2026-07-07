@@ -263,7 +263,7 @@ export const siteContent = {
       {
         id: "style-1",
         name: "Style 1",
-        price: "60.000",
+        price: "75.000",
         color: "var(--color-blue-pale)",
         features: [
           "Editing Dasar (Potong-potong & perapihan video)",
@@ -275,7 +275,7 @@ export const siteContent = {
       {
         id: "style-2",
         name: "Style 2",
-        price: "100.000",
+        price: "115.000",
         color: "var(--color-yellow-soft)",
         features: [
           "Semua fitur di Style 1",
@@ -285,7 +285,7 @@ export const siteContent = {
       {
         id: "style-3",
         name: "Style 3",
-        price: "120.000",
+        price: "135.000",
         color: "var(--color-pink-pastel)",
         features: [
           "Semua fitur di Style 1 dan 2",
@@ -296,7 +296,7 @@ export const siteContent = {
       {
         id: "style-4",
         name: "Style 4",
-        price: "150.000",
+        price: "175.000",
         color: "var(--color-blue-pale)",
         features: [
           "Semua fitur di Style 1, 2, dan 3",
@@ -337,7 +337,7 @@ export const siteContent = {
       {
         id: "style-1",
         name: "Style 1",
-        price: "60.000",
+        price: "75.000",
         features: [
           {
             text: "Basic Editing (Cut-to-cut & perapihan video)",
@@ -381,7 +381,7 @@ export const siteContent = {
       {
         id: "style-2",
         name: "Style 2",
-        price: "100.000",
+        price: "115.000",
         features: [
           {
             text: "Semua fitur di Style 1",
@@ -416,7 +416,7 @@ export const siteContent = {
       {
         id: "style-3",
         name: "Style 3",
-        price: "120.000",
+        price: "135.000",
         features: [
           {
             text: "Semua fitur di Style 1 dan 2",
@@ -456,7 +456,7 @@ export const siteContent = {
       {
         id: "style-4",
         name: "Style 4",
-        price: "150.000",
+        price: "175.000",
         features: [
           {
             text: "Semua fitur di Style 1, 2, dan 3",
