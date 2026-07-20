@@ -5,21 +5,39 @@ import Layout from "../layouts/layout.astro";
 <Layout
   title="Halaman tidak ditemukan — Yuphi"
   description="Halaman yang kamu cari tidak ada atau sudah dipindahkan."
+  noindex={true}
 >
-  <div class="flex min-h-screen items-center justify-center bg-background px-4">
-    <div class="max-w-md text-center">
-      <h1 class="text-7xl font-bold text-foreground">404</h1>
-      <h2 class="mt-4 text-xl font-semibold text-foreground">
+  <div class="flex min-h-dvh items-center justify-center px-6 py-20">
+    <div
+      class="glass-card w-full max-w-lg rounded-[2.5rem] p-12 text-center md:p-16"
+    >
+      <p
+        class="font-display text-8xl leading-none text-foreground md:text-9xl"
+        aria-hidden="true"
+      >
+        404
+      </p>
+      <h1 class="font-display mt-6 text-2xl text-foreground md:text-3xl">
         Halaman tidak ditemukan
-      </h2>
-      <p class="mt-2 text-sm text-muted-foreground">
+      </h1>
+      <p class="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted">
         Halaman yang kamu cari tidak ada atau sudah dipindahkan.
       </p>
-      <div class="mt-6">
+      <div class="mt-8">
         <a
           href="/"
-          class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          class="btn-press shadow-soft inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-bold text-background"
         >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+            ></path>
+          </svg>
           Kembali ke beranda
         </a>
       </div>

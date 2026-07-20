@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 @theme {
+  /* ── Palette: one dominant pink accent, navy ink, warm-cool pastel tints ── */
   --color-sky-soft: #e5f1fb;
   --color-cloud-white: #ffffff;
   --color-navy-deep: #1e2a4a;
   --color-text-soft: #334155;
   --color-pink-pastel: #fad2e1;
+  --color-pink-soft: #fce4ee;
   --color-yellow-soft: #fff4bd;
   --color-blue-pale: #d6ecff;
 
@@ -23,7 +25,7 @@
   --color-border: rgba(30, 42, 74, 0.08);
   --color-card: #ffffff;
   --color-card-foreground: #1e2a4a;
-  --color-ring: #fad2e1;
+  --color-ring: #e58bb0;
   --color-input: rgba(30, 42, 74, 0.12);
   --color-popover: #ffffff;
   --color-popover-foreground: #1e2a4a;
@@ -34,10 +36,21 @@
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Varela Round", ui-rounded, "Nunito Sans", sans-serif;
 
-  --shadow-soft: 0 8px 32px -8px rgb(30 58 138 / 12%);
-  --shadow-card: 0 4px 24px -4px rgb(30 58 138 / 10%);
+  /* ── Tinted shadows: navy hue carried through, consistent light from above ── */
+  --shadow-soft:
+    0 1px 2px rgb(30 42 74 / 6%), 0 12px 32px -12px rgb(30 42 74 / 22%);
+  --shadow-card:
+    0 1px 2px rgb(30 42 74 / 5%), 0 8px 24px -8px rgb(30 42 74 / 16%);
+  --shadow-pop:
+    0 2px 4px rgb(30 42 74 / 8%), 0 20px 48px -16px rgb(30 42 74 / 28%);
 
   --radius-lg: 1.5rem;
+
+  /* ── Clean z-index scale ── */
+  --z-background: 0;
+  --z-content: 10;
+  --z-navbar: 40;
+  --z-overlay: 50;
 }
 
 @keyframes float-slow {
@@ -93,12 +106,19 @@
   }
 
   body {
-    background: linear-gradient(180deg, #e5f1fb 0%, #d6ecff 50%, #fad2e1 100%);
+    /* Layered radial tints + base: breaks the flat even-gradient look */
+    background-color: var(--color-sky-soft);
+    background-image:
+      radial-gradient(ellipse 80% 55% at 18% 0%, rgb(255 255 255 / 70%), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 30%, rgb(214 236 255 / 55%), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 50% 78%, rgb(250 210 225 / 50%), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 8% 92%, rgb(255 244 189 / 40%), transparent 70%);
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -106,27 +126,83 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-pink-pastel);
+    color: var(--color-navy-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
+/* ── Skip link: visually hidden until focused ── */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-overlay);
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  background: var(--color-navy-deep);
+  color: var(--color-sky-soft);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-pop);
+  transition: top 200ms ease;
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+  outline: 2px solid var(--color-pink-pastel);
+}
+
+/* ── Glass with inner-edge refraction: 1px inner highlight + soft inner shadow ── */
 .glass {
   background: rgb(255 255 255 / 72%);
-  backdrop-filter: blur(16px);
-  /* -webkit-backdrop-filter: blur(16px); */
-  border: 1px solid rgb(255 255 255 / 60%);
-  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 65%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    inset 0 -1px 1px rgb(30 42 74 / 4%),
+    var(--shadow-card);
   isolation: isolate;
   will-change: transform;
 }
 
 .glass-card {
-  background: rgb(255 255 255 / 35%);
-  backdrop-filter: blur(16px);
-  /* -webkit-backdrop-filter: blur(16px); */
-  border: 1px solid rgb(255 255 255 / 45%);
-  box-shadow: var(--shadow-card);
+  background: rgb(255 255 255 / 38%);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid rgb(255 255 255 / 48%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 50%),
+    inset 0 -1px 1px rgb(30 42 74 / 3%),
+    var(--shadow-card);
   isolation: isolate;
   will-change: transform;
+}
+
+/* Grain overlay: fixed, pointer-events-none, breaks digital flatness */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Force a compositor layer on touch devices where backdrop-filter often fails to render */
@@ -147,8 +223,54 @@
   }
 
   .glass-card {
-    background: rgb(255 255 255 / 85%);
+    background: rgb(255 255 255 / 88%);
   }
+}
+
+/* ── Shared interactive primitives ── */
+
+/* Pressable buttons: spring-in, press-down */
+.btn-press {
+  transition:
+    transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 250ms ease;
+}
+
+.btn-press:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: var(--shadow-pop);
+}
+
+.btn-press:active {
+  transform: translateY(0.5px) scale(0.97);
+  transition-duration: 80ms;
+}
+
+/* Section label: sentence-case italic kicker (replaces all-caps pills) */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-style: normal;
+  color: var(--color-muted);
+  letter-spacing: 0.01em;
+}
+
+.section-kicker::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-pink-pastel),
+    var(--color-ring)
+  );
 }
 
 .float-slow {
@@ -164,10 +286,31 @@
 }
 
 .fade-up {
-  animation: fade-up 0.8s ease-out both;
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-reveal: elements start hidden, JS reveals on intersection */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   *,
   *::before,
   *::after {
