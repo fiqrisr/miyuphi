@@ -1,11 +1,3 @@
-export interface PricingStyle {
-  readonly id: string;
-  readonly name: string;
-  readonly price: string;
-  readonly color: string;
-  readonly features: readonly string[];
-}
-
 export type VideoPlatform = "instagram" | "tiktok";
 
 export interface StyleVideo {
@@ -109,11 +101,6 @@ export interface SiteContent {
   readonly orderFlow: {
     readonly heading: string;
     readonly steps: readonly OrderStep[];
-  };
-  readonly pricing: {
-    readonly heading: string;
-    readonly subtitle: string;
-    readonly styles: readonly PricingStyle[];
   };
   readonly styleShowcase: StyleShowcase;
   readonly kitchenSection: KitchenSection;
@@ -253,56 +240,6 @@ export const siteContent = {
         title: "Pembayaran & Pengiriman",
         description:
           "Setelah video di-ACC dan lunas, file final HD akan dikirim via GDrive. Videomu siap upload dan viral!",
-      },
-    ],
-  },
-  pricing: {
-    heading: "♡ DAFTAR HARGA",
-    subtitle: "Semua harga per menit (IDR) ✦",
-    styles: [
-      {
-        id: "style-1",
-        name: "Style 1",
-        price: "75.000",
-        color: "var(--color-blue-pale)",
-        features: [
-          "Editing Dasar (Potong-potong & perapihan video)",
-          "Penambahan Teks / Judul Standar",
-          "Musik Latar (BGM) & Efek Suara (SFX) Standar",
-          "Penyesuaian warna & audio dasar",
-        ],
-      },
-      {
-        id: "style-2",
-        name: "Style 2",
-        price: "115.000",
-        color: "var(--color-yellow-soft)",
-        features: [
-          "Semua fitur di Style 1",
-          "+ Subtitle (Pilihan 1 atau 2 bahasa)",
-        ],
-      },
-      {
-        id: "style-3",
-        name: "Style 3",
-        price: "135.000",
-        color: "var(--color-pink-pastel)",
-        features: [
-          "Semua fitur di Style 1 dan 2",
-          "+ Efek Visual & Transisi Dinamis (Editing Lanjutan)",
-          "+ Elemen Meme Viral & SFX Trending",
-        ],
-      },
-      {
-        id: "style-4",
-        name: "Style 4",
-        price: "175.000",
-        color: "var(--color-blue-pale)",
-        features: [
-          "Semua fitur di Style 1, 2, dan 3",
-          "+ Penambahan B-Roll (sisipan foto/video/ilustrasi)",
-          "+ Animasi Kustom & Editing Kompleks",
-        ],
       },
     ],
   },
