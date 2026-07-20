@@ -17,21 +17,22 @@ const accents = [
 ];
 ---
 
-<section id="pricelist" class="relative px-6 py-24">
+<section id="pricelist" class="relative px-6 pt-20 pb-28">
   <div class="mx-auto max-w-7xl">
-    <p class="font-display mb-4 text-center text-sm tracking-widest text-muted">
+    <p class="section-kicker mb-5 flex justify-center w-full">
       {content.heading}
     </p>
-    <h2 class="font-display mb-4 text-center text-5xl md:text-6xl">
+    <h2 class="font-display mb-5 text-center text-5xl md:text-6xl">
       {content.title}
     </h2>
-    <p class="mx-auto mb-16 max-w-2xl text-center text-muted">
+    <p class="mx-auto mb-16 max-w-2xl text-center leading-relaxed text-muted">
       {content.subtitle}
     </p>
 
     <div
       class="style-expander flex flex-col gap-4 md:h-[34rem] md:flex-row"
       data-style-expander
+      data-reveal
     >
       {
         content.styles.map((style, styleIndex) => {
@@ -94,21 +95,21 @@ const accents = [
               aria-expanded="false"
             >
               {/* Desktop accordion face */}
-              <div class="style-collapsed absolute inset-0 hidden flex-col items-center justify-center gap-3 p-4 transition-opacity duration-300 md:flex md:gap-4 md:p-6">
+              <div class="style-collapsed absolute inset-0 hidden flex-col items-center justify-center gap-3 p-4 transition-opacity duration-300 md:flex md:gap-5 md:p-6">
                 <span
                   class:list={[
-                    "flex h-10 w-10 items-center justify-center rounded-2xl font-display text-lg font-bold md:h-12 md:w-12 md:text-xl",
+                    "flex h-10 w-10 items-center justify-center rounded-2xl font-display text-lg font-bold shadow-soft md:h-12 md:w-12 md:text-xl",
                     accent,
                   ]}
                 >
                   {styleIndex + 1}
                 </span>
-                <h3 class="font-display text-2xl text-foreground [writing-mode:vertical-rl] md:text-3xl lg:text-4xl">
+                <h3 class="font-display text-2xl font-bold tracking-tight text-foreground [writing-mode:vertical-rl] md:text-3xl lg:text-4xl">
                   {style.name}
                 </h3>
-                <p class="text-sm text-muted [writing-mode:vertical-rl] md:text-base">
+                <p class="text-sm font-semibold text-foreground [writing-mode:vertical-rl] tabular-nums md:text-base">
                   Rp {style.price}
-                  <span class="text-muted-foreground">/menit</span>
+                  <span class="text-muted">/menit</span>
                 </p>
               </div>
 
@@ -118,7 +119,7 @@ const accents = [
                     <h3 class="font-display text-4xl text-foreground lg:text-5xl">
                       {style.name}
                     </h3>
-                    <p class="font-display mt-2 text-2xl text-foreground">
+                    <p class="font-display mt-2 text-2xl text-foreground tabular-nums">
                       Rp {style.price}
                       <span class="text-base text-muted">/menit</span>
                     </p>
@@ -142,7 +143,7 @@ const accents = [
                 {featureList}
                 <button
                   type="button"
-                  class="style-video-toggle mt-5 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition hover:scale-105"
+                  class="style-video-toggle btn-press mt-5 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background"
                   aria-expanded="false"
                 >
                   <span>Lihat Contoh Video</span>

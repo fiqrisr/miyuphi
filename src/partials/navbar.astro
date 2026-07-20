@@ -2,14 +2,14 @@
 
 ---
 
-<nav class="sticky top-4 z-50 mx-auto mt-4 max-w-5xl px-4">
+<nav class="sticky top-4 z-40 mx-auto mt-4 max-w-5xl px-4">
   <div class="glass flex items-center justify-between rounded-full px-6 py-3">
     <a
       href="#home"
-      class="font-display inline-flex items-center gap-2 text-lg text-foreground"
+      class="font-display btn-press inline-flex items-center gap-2 text-lg text-foreground"
     >
       <svg
-        class="h-5 w-5"
+        class="h-5 w-5 text-ring"
         viewBox="0 0 24 24"
         fill="currentColor"
         aria-hidden="true"
@@ -20,36 +20,94 @@
       Yuphi
     </a>
 
-    <ul class="hidden gap-5 text-sm font-semibold text-muted lg:flex">
+    <ul class="hidden items-center gap-1 text-sm font-semibold text-muted lg:flex" data-nav-links>
       <li>
-        <a href="#about" class="transition hover:text-foreground">Tentang Aku</a
+        <a
+          href="#about"
+          data-nav-link="about"
+          class="rounded-full px-3.5 py-1.5 transition-colors duration-200 hover:bg-white/50 hover:text-foreground aria-[current=true]:bg-pink-pastel aria-[current=true]:text-foreground"
+          >Tentang Aku</a
         >
       </li>
       <li>
-        <a href="#how-to-order" class="transition hover:text-foreground"
+        <a
+          href="#how-to-order"
+          data-nav-link="how-to-order"
+          class="rounded-full px-3.5 py-1.5 transition-colors duration-200 hover:bg-white/50 hover:text-foreground aria-[current=true]:bg-pink-pastel aria-[current=true]:text-foreground"
           >Cara Order</a
         >
       </li>
       <li>
-        <a href="#pricelist" class="transition hover:text-foreground"
+        <a
+          href="#pricelist"
+          data-nav-link="pricelist"
+          class="rounded-full px-3.5 py-1.5 transition-colors duration-200 hover:bg-white/50 hover:text-foreground aria-[current=true]:bg-pink-pastel aria-[current=true]:text-foreground"
           >Daftar Harga</a
         >
       </li>
       <li>
-        <a href="#kitchen" class="transition hover:text-foreground"
+        <a
+          href="#kitchen"
+          data-nav-link="kitchen"
+          class="rounded-full px-3.5 py-1.5 transition-colors duration-200 hover:bg-white/50 hover:text-foreground aria-[current=true]:bg-pink-pastel aria-[current=true]:text-foreground"
           >Portofolio</a
         >
       </li>
       <li>
-        <a href="#contact" class="transition hover:text-foreground">Kontak</a>
+        <a
+          href="#contact"
+          data-nav-link="contact"
+          class="rounded-full px-3.5 py-1.5 transition-colors duration-200 hover:bg-white/50 hover:text-foreground aria-[current=true]:bg-pink-pastel aria-[current=true]:text-foreground"
+          >Kontak</a
+        >
       </li>
     </ul>
 
     <a
       href="#contact"
-      class="shadow-soft rounded-full bg-pink-pastel px-4 py-2 text-xs font-bold text-foreground transition hover:scale-105"
+      class="btn-press shadow-soft rounded-full bg-pink-pastel px-4 py-2 text-xs font-bold text-foreground"
     >
       Booking ♡
     </a>
   </div>
 </nav>
+
+<script>
+  (function initNavSpy() {
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
+    );
+    if (!links.length) return;
+
+    const sectionIds = links
+      .map((l) => l.dataset.navLink)
+      .filter((id): id is string => Boolean(id));
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!sections.length) return;
+
+    let current: string | null = null;
+
+    function setCurrent(id: string) {
+      if (id === current) return;
+      current = id;
+      links.forEach((link) => {
+        const isCurrent = link.dataset.navLink === id;
+        if (isCurrent) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  })();
+</script>

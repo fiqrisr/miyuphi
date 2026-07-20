@@ -10,39 +10,39 @@ const { content } = Astro.props;
 
 <section
   id="home"
-  class="flex min-h-[90vh] items-center justify-center px-6 pb-24 pt-12"
+  class="flex min-h-dvh items-center justify-center px-6 pt-20 pb-32"
 >
-  <div class="grid w-full max-w-6xl items-center gap-12 md:grid-cols-2">
+  <div class="grid w-full max-w-6xl items-center gap-16 md:grid-cols-[1.15fr_1fr] lg:gap-20">
     <div class="parallax-hero-text fade-up">
       <h1
-        class="font-display text-6xl leading-[0.95] text-foreground md:text-8xl"
+        class="font-display text-6xl leading-[0.92] text-foreground md:text-8xl"
       >
         {content.title}<br />
-        <span class="mt-2 inline-block rounded-3xl bg-pink-pastel px-4 py-1"
+        <span class="mt-3 inline-block -rotate-1 rounded-3xl bg-pink-pastel px-5 py-1.5 shadow-soft"
           >{content.highlight}</span
         >
       </h1>
-      <p class="mt-6 max-w-md text-lg text-muted">
+      <p class="mt-7 max-w-[34rem] text-lg leading-relaxed text-muted">
         {content.description}
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-10 flex flex-wrap items-center gap-3">
         <a
           href="#pricelist"
-          class="shadow-soft rounded-full bg-foreground px-6 py-3 font-bold text-background transition hover:scale-105"
+          class="btn-press shadow-soft rounded-full bg-foreground px-7 py-3.5 font-bold text-background"
         >
           Lihat Harga
         </a>
         <a
           href="#contact"
-          class="glass rounded-full px-6 py-3 font-bold text-foreground transition hover:scale-105"
+          class="btn-press glass rounded-full px-7 py-3.5 font-bold text-foreground"
         >
           Halo ♡
         </a>
       </div>
     </div>
 
-    <div class="parallax-hero-image relative flex justify-center">
-      <div class="absolute inset-0 rounded-full bg-pink-pastel/40 blur-3xl">
+    <div class="parallax-hero-image relative flex justify-center md:justify-end md:pr-4">
+      <div class="absolute inset-0 rounded-full bg-pink-pastel/50 blur-3xl">
       </div>
       <div class="float-slow relative w-full max-w-md">
         <svg

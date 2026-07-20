@@ -4,9 +4,77 @@ interface Props {
 }
 
 const { name } = Astro.props;
+
+const year = new Date().getFullYear();
 ---
 
-<footer class="py-8 text-center text-sm text-muted">
-  © {new Date().getFullYear()}
-  {name}
+<footer class="px-6 pb-12 pt-4">
+  <div
+    class="glass mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-[2rem] px-8 py-7 text-center"
+    data-reveal
+  >
+    <a
+      href="#home"
+      class="font-display inline-flex items-center gap-2 text-foreground transition-colors duration-200 hover:text-ring"
+    >
+      <svg
+        class="h-4 w-4 text-ring"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+        ></path>
+      </svg>
+      Yuphi
+    </a>
+
+    <nav aria-label="Navigasi footer">
+      <ul
+        class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-muted"
+      >
+        <li>
+          <a
+            href="#about"
+            class="transition-colors duration-200 hover:text-foreground"
+            >Tentang</a
+          >
+        </li>
+        <li>
+          <a
+            href="#how-to-order"
+            class="transition-colors duration-200 hover:text-foreground"
+            >Cara Order</a
+          >
+        </li>
+        <li>
+          <a
+            href="#pricelist"
+            class="transition-colors duration-200 hover:text-foreground"
+            >Harga</a
+          >
+        </li>
+        <li>
+          <a
+            href="#kitchen"
+            class="transition-colors duration-200 hover:text-foreground"
+            >Portofolio</a
+          >
+        </li>
+        <li>
+          <a
+            href="#contact"
+            class="transition-colors duration-200 hover:text-foreground"
+            >Kontak</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <p class="text-xs leading-relaxed text-muted-foreground">
+      © {year}
+      {name}. Semua konten dilindungi hak cipta.
+    </p>
+  </div>
 </footer>

@@ -15,15 +15,16 @@ const getButtonClass = (href: string, index: number): string => {
 };
 ---
 
-<section id="contact" class="px-6 py-32">
+<section id="contact" class="px-6 pt-24 pb-36">
   <div
     class="glass-card mx-auto max-w-3xl rounded-[2.5rem] p-12 text-center md:p-16"
+    data-reveal
   >
-    <p class="font-display text-2xl text-muted">{content.subtitle}</p>
-    <h2 class="font-display my-4 whitespace-pre-line text-6xl md:text-8xl">
+    <p class="font-display text-xl text-muted">{content.subtitle}</p>
+    <h2 class="font-display my-5 whitespace-pre-line text-6xl leading-[0.95] md:text-8xl">
       {content.heading}
     </h2>
-    <p class="mx-auto mb-8 max-w-md text-lg text-muted">
+    <p class="mx-auto mb-10 max-w-md text-lg leading-relaxed text-muted">
       {content.description}
     </p>
     <div class="flex flex-wrap justify-center gap-3">
@@ -36,7 +37,7 @@ const getButtonClass = (href: string, index: number): string => {
               href={link.href}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noreferrer" : undefined}
-              class={`rounded-full px-6 py-3 font-bold shadow-soft transition hover:scale-105 ${getButtonClass(link.href, idx)}`}
+              class={`btn-press rounded-full px-6 py-3 font-bold shadow-soft ${getButtonClass(link.href, idx)}`}
             >
               {link.label}
             </a>

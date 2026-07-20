@@ -43,15 +43,15 @@ const accents = [
 ];
 ---
 
-<section id="how-to-order" class="px-6 py-24">
+<section id="how-to-order" class="px-6 pt-20 pb-28">
   <div class="mx-auto max-w-5xl">
-    <p class="font-display mb-4 text-center text-sm tracking-widest text-muted">
+    <p class="section-kicker mb-5 flex justify-center w-full">
       {content.heading}
     </p>
-    <h2 class="font-display mb-4 text-center text-5xl md:text-6xl">
+    <h2 class="font-display mb-5 text-center text-5xl md:text-6xl">
       Dari Brief Sampai Viral
     </h2>
-    <p class="mx-auto mb-16 max-w-2xl text-center text-muted">
+    <p class="mx-auto mb-16 max-w-2xl text-center leading-relaxed text-muted">
       Tujuh langkah sederhana untuk mengubah footage mentahmu menjadi video rapi
       dan siap upload.
     </p>
@@ -94,10 +94,10 @@ const accents = [
                   <div class="hidden md:block md:w-1/2" />
 
                   {/* Card */}
-                  <div class="pl-6 md:w-1/2 md:pl-0">
+                  <div class="pl-6 md:w-1/2 md:pl-0" data-reveal style={`--reveal-delay: ${Math.min(i * 60, 300)}ms`}>
                     <div
                       class:list={[
-                        "group glass-card relative rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft",
+                        "group glass-card relative rounded-3xl p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-pop",
                         isEven ? "md:mr-12" : "md:ml-12",
                       ]}
                     >
