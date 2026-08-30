@@ -1,6 +1,10 @@
+
+
 # Yuphi Portfolio Site
 
 Single-page portfolio/pricing site for a freelance video editor. Built with **Astro**, **Tailwind CSS v4**, and **TypeScript**, package-managed with **pnpm**.
+
+Requires Node.js `>=22.12.0`.
 
 ## Tech Stack
 
